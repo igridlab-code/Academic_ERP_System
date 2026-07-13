@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Marks Management — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+</head>
+<body class="dashboard-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">AD</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">User</div>
+      <div class="profile-role" id="sidebar-profile-role">Role</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Marks Management</span>
+      <span class="topbar-breadcrumb">Grades and academic performance</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">AD</div>
+        <span class="topbar-user-name" id="topbar-user-name">User</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h2>Marks & Grades</h2>
+        <p>View and manage academic performance records</p>
+      </div>
+      <div class="page-header-actions">
+        <select id="marks-dept-filter" onchange="loadMarksTable()" style="padding:8px 12px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+          <option value="">All Departments</option>
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="MBA">MBA</option>
+          <option value="AIDS">AI &amp; DS</option>
+          <option value="IT">IT</option>
+          <option value="AGRI">AGRI</option>
+          <option value="BME">BME</option>
+        </select>
+        <button class="btn-primary" onclick="openAddMarks()">+ Enter Marks</button>
+      </div>
+    </div>
+
+    <!-- Grade Distribution Stats -->
+    <div class="grid-4" style="margin-bottom:var(--spacing-xl)" id="marks-stats"></div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:var(--spacing-lg)">
+      <button class="role-tab active" id="tab-marks-all" onclick="switchMarksTab('all')">📊 All Students</button>
+      <button class="role-tab" id="tab-marks-report" onclick="switchMarksTab('report')">📄 Report Card</button>
+    </div>
+
+    <!-- All Students Tab -->
+    <div id="marks-tab-all">
+      <div class="section-block">
+        <div class="section-block-header">
+          <h3>Marks Summary</h3>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search student…" oninput="filterMarksTable(this.value)" />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="marks-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No</th>
+                <th>Dept</th>
+                <th>Subjects</th>
+                <th>Avg Score</th>
+                <th>Avg Grade</th>
+                <th>Top Subject</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="marks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Card Tab -->
+    <div id="marks-tab-report" style="display:none">
+      <div class="form-group" style="max-width:320px;margin-bottom:var(--spacing-lg)">
+        <label>Select Student</label>
+        <select id="student-select-marks" onchange="loadReportCard()">
+          <option value="">Choose a student…</option>
+        </select>
+      </div>
+      <div id="report-card-content"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/marks.js"></script>
+</body>
+</html>

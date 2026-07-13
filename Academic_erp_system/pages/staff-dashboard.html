@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">ST</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">Staff</div>
+      <div class="profile-role" id="sidebar-profile-role">Staff</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="staff-dashboard.html" class="nav-item active">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a href="my-profile.html" class="nav-item">
+      <span class="nav-icon">👤</span><span class="nav-label">My Profile</span>
+    </a>
+
+    <div class="nav-section-label">Academics</div>
+    <a href="attendance.html" class="nav-item">
+      <span class="nav-icon">📋</span><span class="nav-label">Attendance</span>
+    </a>
+    <a href="marks.html" class="nav-item">
+      <span class="nav-icon">📊</span><span class="nav-label">Marks</span>
+    </a>
+    <a href="timetable.html" class="nav-item">
+      <span class="nav-icon">🗓️</span><span class="nav-label">Timetable</span>
+    </a>
+    <a href="students.html" class="nav-item">
+      <span class="nav-icon">🎓</span><span class="nav-label">Students</span>
+    </a>
+
+    <div class="nav-section-label">Communication</div>
+    <a href="noticeboard.html" class="nav-item">
+      <span class="nav-icon">📢</span><span class="nav-label">Notice Board</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Staff Dashboard</span>
+      <span class="topbar-breadcrumb" id="staff-dept-breadcrumb">—</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <button class="notification-btn">🔔<span class="notif-dot"></span></button>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">SF</div>
+        <span class="topbar-user-name" id="topbar-user-name">Staff</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-greeting" id="greeting-time">Good Morning</div>
+        <div class="welcome-name" id="staff-welcome-name">Staff Member</div>
+        <div class="welcome-sub" id="staff-info-sub">Loading staff info…</div>
+        <button class="btn-danger" id="delete-profile-btn" type="button">Delete My Profile</button>
+      </div>
+      <div class="welcome-emoji">👩‍🏫</div>
+    </div>
+
+    <div class="stats-grid" id="staff-stats"></div>
+
+    <div class="section-block" style="margin-bottom:var(--spacing-xl)">
+      <div class="section-block-header" style="align-items:center;justify-content:space-between">
+        <div>
+          <h3>📷 Secure Staff Attendance</h3>
+          <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.9rem">Attendance is allowed only inside the college campus and only after a live camera check.</p>
+        </div>
+        <span class="badge badge-info">Camera + GPS required</span>
+      </div>
+      <div class="section-block-body">
+        <div id="staff-attendance-status" style="margin-bottom:12px;color:var(--text-secondary)">Ready to verify your attendance.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn-primary" id="start-staff-attendance-btn" type="button">Start Secure Verification</button>
+          <button class="btn-secondary" id="capture-staff-attendance-btn" type="button" style="display:none">Capture Live Photo</button>
+        </div>
+        <div id="staff-attendance-preview-wrap" style="display:none">
+          <video id="staff-attendance-video" autoplay playsinline muted style="width:100%;max-width:320px;border-radius:12px;background:#0f172a"></video>
+          <canvas id="staff-attendance-canvas" style="display:none"></canvas>
+        </div>
+        <div id="staff-attendance-photo-preview" style="margin-top:12px"></div>
+        <div id="staff-attendance-result" style="margin-top:10px;font-size:0.9rem;color:var(--text-muted)"></div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-xl)">
+        <!-- Department Students Attendance Overview -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>📋 Dept. Attendance Overview</h3>
+            <a href="attendance.html" class="btn-secondary btn-sm">Mark Attendance</a>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll No</th>
+                  <th>Attendance %</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-att-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Mark Attendance -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>⚡ Quick Mark Attendance</h3>
+          </div>
+          <div class="section-block-body">
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:var(--spacing-md);margin-bottom:var(--spacing-md)">
+              <div class="form-group" style="margin:0">
+                <label>Subject</label>
+                <select id="quick-subject">
+                  <option value="">Select Subject</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0">
+                <label>Date</label>
+                <input type="date" id="quick-date" />
+              </div>
+            </div>
+            <div id="quick-att-students" style="display:none">
+              <div id="quick-att-list"></div>
+              <div style="margin-top:var(--spacing-md);display:flex;gap:8px">
+                <button class="btn-primary" id="save-quick-att">Save Attendance</button>
+                <button class="btn-secondary" onclick="document.getElementById('quick-att-students').style.display='none'">Cancel</button>
+              </div>
+            </div>
+            <button class="btn-secondary" id="load-att-btn">Load Students</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-lg)">
+        <!-- Activity Status -->
+        <div class="section-block">
+          <div class="section-block-header" style="align-items:center;justify-content:space-between">
+            <div>
+              <h3>📝 Update Activity</h3>
+              <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.9rem">Set your current free-period activity or status.</p>
+            </div>
+            <span class="badge badge-info" id="staff-current-status-badge">Loading...</span>
+          </div>
+          <div class="section-block-body">
+            <div class="form-group" style="margin-bottom:var(--spacing-md)">
+              <label for="activity-type">Activity Type</label>
+              <select id="activity-type" class="input-field" style="width:100%;padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--bg-input)">
+                <option value="class">Taking Class</option>
+                <option value="free">Free / Available</option>
+                <option value="meeting">Meeting</option>
+                <option value="admin_duty">Admin Duty</option>
+                <option value="paper_work">Paper Valuation / Correction</option>
+                <option value="research">Research Work</option>
+                <option value="other">Other Official Activity</option>
+                <option value="absent">Absent / Unavailable</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:var(--spacing-md)">
+              <label for="activity-note">Activity Note</label>
+              <input id="activity-note" type="text" class="input-field" placeholder="Enter the activity details, e.g. lab class, HOD meeting, paper correction…" style="width:100%;padding:10px 12px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--bg-input)" />
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="btn-primary" id="save-activity-btn">Save Status</button>
+              <span style="color:var(--text-muted);font-size:0.9rem">Status is applied immediately and saved.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>🗓️ Today's Schedule</h3>
+            <a href="timetable.html" class="btn-secondary btn-sm">View Timetable</a>
+          </div>
+          <div class="section-block-body" id="staff-schedule"></div>
+        </div>
+
+        <!-- Recent Notices -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>📢 Recent Notices</h3>
+            <a href="noticeboard.html" class="btn-secondary btn-sm">Post Notice</a>
+          </div>
+          <div class="section-block-body" id="staff-notices"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/staff.js"></script>
+</body>
+</html>

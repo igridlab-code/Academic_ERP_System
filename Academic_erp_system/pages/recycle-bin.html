@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recycle Bin — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">AD</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">Administrator</div>
+      <div class="profile-role" id="sidebar-profile-role">Admin</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+    <a href="students.html" class="nav-item"><span class="nav-icon">🎓</span><span class="nav-label">Students</span></a>
+    <a href="staff.html" class="nav-item"><span class="nav-icon">👩‍🏫</span><span class="nav-label">Staff</span></a>
+    <a href="registration.html" class="nav-item"><span class="nav-icon">📝</span><span class="nav-label">Registration</span></a>
+
+    <div class="nav-section-label">Academics</div>
+    <a href="attendance.html" class="nav-item"><span class="nav-icon">📋</span><span class="nav-label">Attendance</span></a>
+    <a href="marks.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Marks</span></a>
+    <a href="timetable.html" class="nav-item"><span class="nav-icon">🗓️</span><span class="nav-label">Timetable</span></a>
+
+    <div class="nav-section-label">Communication</div>
+    <a href="noticeboard.html" class="nav-item"><span class="nav-icon">📢</span><span class="nav-label">Notice Board</span></a>
+
+    <div class="nav-section-label">Settings</div>
+    <a href="departments.html" class="nav-item"><span class="nav-icon">🏛️</span><span class="nav-label">Departments</span></a>
+    <a href="recycle-bin.html" class="nav-item active"><span class="nav-icon">🗑️</span><span class="nav-label">Recycle Bin</span></a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Recycle Bin</span>
+      <span class="topbar-breadcrumb">Restore or permanently delete removed profiles</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">AD</div>
+        <span class="topbar-user-name" id="topbar-user-name">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h2>Deleted Profiles</h2>
+        <p>Recover student and staff profiles, or remove them permanently.</p>
+      </div>
+      <div class="page-header-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="recycle-search" type="text" placeholder="Search deleted records…" oninput="filterDeletedRecords()" />
+        </div>
+        <select id="recycle-role-filter" onchange="filterDeletedRecords()" style="padding:8px 12px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+          <option value="">All Types</option>
+          <option value="student">Students</option>
+          <option value="staff">Staff</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-4" id="recycle-stats" style="margin-bottom:var(--spacing-xl)"></div>
+
+    <div class="section-block">
+      <div class="section-block-header">
+        <h3>Deleted Profiles</h3>
+        <div id="recycle-summary" style="color:var(--text-muted);font-size:0.95rem"></div>
+      </div>
+      <div class="table-wrapper">
+        <table id="recycle-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Name</th>
+              <th>ID</th>
+              <th>Department</th>
+              <th>Deleted On</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recycle-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/recycle-bin.js"></script>
+</body>
+</html>

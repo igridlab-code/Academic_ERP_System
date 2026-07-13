@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">AD</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">Administrator</div>
+      <div class="profile-role" id="sidebar-profile-role">Admin</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="admin-dashboard.html" class="nav-item active">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a href="students.html" class="nav-item">
+      <span class="nav-icon">🎓</span><span class="nav-label">Students</span>
+    </a>
+    <a href="staff.html" class="nav-item">
+      <span class="nav-icon">👩‍🏫</span><span class="nav-label">Staff</span>
+    </a>
+    <a href="registration.html" class="nav-item">
+      <span class="nav-icon">📝</span><span class="nav-label">Registration</span>
+    </a>
+
+    <div class="nav-section-label">Academics</div>
+    <a href="attendance.html" class="nav-item">
+      <span class="nav-icon">📋</span><span class="nav-label">Attendance</span>
+    </a>
+    <a href="marks.html" class="nav-item">
+      <span class="nav-icon">📊</span><span class="nav-label">Marks</span>
+    </a>
+    <a href="timetable.html" class="nav-item">
+      <span class="nav-icon">🗓️</span><span class="nav-label">Timetable</span>
+    </a>
+
+    <div class="nav-section-label">Communication</div>
+    <a href="noticeboard.html" class="nav-item">
+      <span class="nav-icon">📢</span><span class="nav-label">Notice Board</span>
+      <span class="nav-badge" id="notice-count">6</span>
+    </a>
+
+    <div class="nav-section-label">Settings</div>
+    <a href="departments.html" class="nav-item">
+      <span class="nav-icon">🏛️</span><span class="nav-label">Departments</span>
+    </a>
+    <a href="recycle-bin.html" class="nav-item">
+      <span class="nav-icon">🗑️</span><span class="nav-label">Recycle Bin</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="main-content">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Admin Dashboard</span>
+      <span class="topbar-breadcrumb">Overview & Analytics</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <button class="notification-btn" onclick="window.location.href='noticeboard.html'">
+        🔔<span class="notif-dot"></span>
+      </button>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">AD</div>
+        <span class="topbar-user-name" id="topbar-user-name">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-content" id="page-content">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-greeting" id="greeting-time">Good Morning</div>
+        <div class="welcome-name" id="admin-name">Administrator</div>
+        <div class="welcome-sub">Here's what's happening at your institution today.</div>
+      </div>
+      <div class="welcome-emoji">🏫</div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" id="stats-grid">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Recent Students -->
+      <div class="section-block">
+        <div class="section-block-header">
+          <h3>Recent Registrations</h3>
+          <a href="students.html" class="btn-secondary btn-sm">View All</a>
+        </div>
+        <div class="table-wrapper">
+          <table id="recent-students-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No</th>
+                <th>Dept</th>
+                <th>Year</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-students-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-lg)">
+        <!-- Dept Overview -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>Department Overview</h3>
+          </div>
+          <div class="section-block-body" id="dept-overview"></div>
+        </div>
+
+        <!-- Latest Notices -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>Latest Notices</h3>
+            <a href="noticeboard.html" class="btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="section-block-body" id="latest-notices"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faculty Management -->
+    <div class="section-block" style="margin-top:var(--spacing-xl)">
+      <div class="section-block-header" style="align-items:flex-start;gap:var(--spacing-md);flex-wrap:wrap">
+        <div>
+          <h3>Faculty Management</h3>
+          <p style="margin:4px 0 0;color:var(--text-muted);max-width:620px">View all faculty members grouped by department and manage their profile details.</p>
+        </div>
+        <div style="display:flex;gap:var(--spacing-sm);flex-wrap:wrap;align-items:center">
+          <div class="search-box" style="min-width:240px;">
+            <span class="search-icon">🔍</span>
+            <input id="faculty-search" type="text" placeholder="Search faculty…" oninput="loadFacultyManagement()" />
+          </div>
+          <select id="faculty-dept-filter" onchange="loadFacultyManagement()" style="padding:10px 14px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+            <option value="">All Departments</option>
+          </select>
+          <a href="staff.html" class="btn-secondary btn-sm" style="white-space:nowrap">Open Full Faculty Page</a>
+        </div>
+      </div>
+      <div class="section-block-body" id="faculty-management"></div>
+    </div>
+
+    <!-- Faculty Availability & Timetable -->
+    <div class="dashboard-grid" style="gap:var(--spacing-lg);margin-top:var(--spacing-xl)">
+      <div class="section-block">
+        <div class="section-block-header">
+          <div>
+            <h3>Faculty Availability</h3>
+            <p style="margin:4px 0 0;color:var(--text-muted);max-width:620px">Live staff workload and availability across departments.</p>
+          </div>
+        </div>
+        <div class="section-block-body" id="faculty-availability"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-block-header" style="align-items:center;justify-content:space-between">
+          <div>
+            <h3>Today's Timetable Snapshot</h3>
+            <p style="margin:4px 0 0;color:var(--text-muted);font-size:0.9rem">Quick look at the current day's schedule by department.</p>
+          </div>
+          <select id="admin-tt-dept-select" onchange="loadAdminTimetableSnapshot()" style="padding:10px 14px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+            <option value="">Select Department</option>
+          </select>
+        </div>
+        <div class="section-block-body" id="admin-timetable-snapshot"></div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-block" style="margin-top:var(--spacing-xl)">
+      <div class="section-block-header">
+        <h3>Quick Actions</h3>
+      </div>
+      <div class="section-block-body">
+        <div class="grid-4" id="quick-actions">
+          <a href="registration.html" class="stat-card" style="text-align:center;text-decoration:none;cursor:pointer">
+            <span class="stat-icon">📝</span>
+            <div class="stat-label" style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">Register Student</div>
+          </a>
+          <a href="registration.html?type=staff" class="stat-card" style="text-align:center;text-decoration:none;cursor:pointer">
+            <span class="stat-icon">👩‍🏫</span>
+            <div class="stat-label" style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">Register Staff</div>
+          </a>
+          <a href="attendance.html" class="stat-card" style="text-align:center;text-decoration:none;cursor:pointer">
+            <span class="stat-icon">📋</span>
+            <div class="stat-label" style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">View Attendance</div>
+          </a>
+          <a href="marks.html" class="stat-card" style="text-align:center;text-decoration:none;cursor:pointer">
+            <span class="stat-icon">📊</span>
+            <div class="stat-label" style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">Manage Marks</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

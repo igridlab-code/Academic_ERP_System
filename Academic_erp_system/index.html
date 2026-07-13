@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indra Ganesan College of Engineering — Academic ERP Portal</title>
+  <meta name="description"
+    content="Indra Ganesan College of Engineering Academic ERP portal for managing students, faculty, attendance, marks, timetables, and notices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+
+<body class="auth-page">
+
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Main Auth Container -->
+  <div class="auth-container">
+
+    <!-- Left Panel — Branding -->
+    <div class="auth-left">
+      <div class="brand-logo">
+        <div class="logo-icon" id="logo-icon" aria-label="College logo" title="College logo">
+          <img id="college-logo-img" src="iglogo.jpeg" alt="College logo" />
+          <button class="logo-upload-btn" id="upload-logo-btn" type="button" aria-label="Upload college logo">Upload</button>
+          <button class="logo-upload-btn" id="reset-logo-btn" type="button" aria-label="Reset college logo">Reset</button>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">Indra Ganesan College of Engineering</h1>
+          <input type="file" id="college-logo-input" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <h2 class="hero-title">Secure access for students, faculty, and administration</h2>
+        <p class="hero-subtitle">Indra Ganesan College of Engineering academic portal for attendance, marks, timetables, and student services.</p>
+      </div>
+
+      <div class="feature-pills">
+        <div class="pill"><span class="pill-icon">🎓</span> Student Management</div>
+        <div class="pill"><span class="pill-icon">📊</span> Analytics & Reports</div>
+        <div class="pill"><span class="pill-icon">🗓️</span> Smart Scheduling</div>
+        <div class="pill"><span class="pill-icon">📢</span> Instant Notices</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">Staff Members</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">12</span>
+          <span class="stat-label">Departments</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel — Login Form -->
+    <div class="auth-right">
+      <div class="login-card glass-card">
+        <div class="login-header">
+          <h2>Institute Portal Login</h2>
+          <p>Access your personalized dashboard for college academics and administration.</p>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="role-tabs" id="role-tabs">
+          <button class="role-tab active" data-role="admin" id="tab-admin">
+            <span class="tab-icon">🛡️</span> Admin
+          </button>
+          <button class="role-tab" data-role="staff" id="tab-staff">
+            <span class="tab-icon">👩‍🏫</span> Staff
+          </button>
+          <button class="role-tab" data-role="student" id="tab-student">
+            <span class="tab-icon">🎓</span> Student
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="login-form" id="login-form" autocomplete="off">
+          <div class="form-group" id="username-group">
+            <label for="username">Username / ID</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="username" placeholder="Enter your username" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="password" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pw" id="toggle-pw">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" />
+              <span class="checkmark"></span>
+              Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <div class="error-msg" id="login-error"></div>
+
+          <div class="forgot-panel" id="forgot-panel" style="display:none;margin-bottom:16px;">
+            <div class="forgot-header">
+              <h3 style="margin-bottom:8px">Reset Password</h3>
+              <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.92rem">
+                Enter your username or roll number and registered email address to reset your password.
+              </p>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="forgot-username">Username / Roll Number *</label>
+                <input type="text" id="forgot-username" placeholder="CSE001 or priya.sharma" />
+              </div>
+              <div class="form-group">
+                <label for="forgot-email">Registered Email *</label>
+                <input type="email" id="forgot-email" placeholder="student@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="forgot-new-password">New Password *</label>
+                <input type="password" id="forgot-new-password" placeholder="Enter new password" />
+              </div>
+              <div class="form-group">
+                <label for="forgot-confirm-password">Confirm Password *</label>
+                <input type="password" id="forgot-confirm-password" placeholder="Confirm new password" />
+              </div>
+            </div>
+            <div class="error-msg" id="forgot-error"></div>
+            <div style="display:flex;gap:12px;justify-content:flex-end">
+              <button type="button" class="btn-secondary" id="forgot-back-btn">Back to Login</button>
+              <button type="button" class="btn-primary" id="forgot-submit-btn">
+                <span class="btn-text">Reset Password</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="login-btn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader" style="display:none">⏳</span>
+          </button>
+        </form>
+
+        <div class="login-footer">
+          <p>New student? <a href="pages/registration.html" class="link-accent">Register here</a></p>
+        </div>
+
+        <!-- Demo Credentials hint -->
+        <div class="demo-hint">
+          <span class="demo-label">Demo:</span>
+          <span id="demo-creds">admin / admin123</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

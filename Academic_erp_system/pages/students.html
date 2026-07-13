@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Students — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+</head>
+<body class="dashboard-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">AD</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">Administrator</div>
+      <div class="profile-role" id="sidebar-profile-role">Admin</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="admin-dashboard.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></a>
+    <a href="students.html" class="nav-item active"><span class="nav-icon">🎓</span><span class="nav-label">Students</span></a>
+    <a href="staff.html" class="nav-item"><span class="nav-icon">👩‍🏫</span><span class="nav-label">Staff</span></a>
+    <a href="registration.html" class="nav-item"><span class="nav-icon">📝</span><span class="nav-label">Registration</span></a>
+    <div class="nav-section-label">Academics</div>
+    <a href="attendance.html" class="nav-item"><span class="nav-icon">📋</span><span class="nav-label">Attendance</span></a>
+    <a href="marks.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Marks</span></a>
+    <a href="timetable.html" class="nav-item"><span class="nav-icon">🗓️</span><span class="nav-label">Timetable</span></a>
+    <div class="nav-section-label">Communication</div>
+    <a href="noticeboard.html" class="nav-item"><span class="nav-icon">📢</span><span class="nav-label">Notice Board</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Student Management</span>
+      <span class="topbar-breadcrumb">All registered students</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">AD</div>
+        <span class="topbar-user-name" id="topbar-user-name">Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h2>Student Directory</h2>
+        <p>Manage all registered students across departments</p>
+      </div>
+      <div class="page-header-actions">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="student-search" placeholder="Search students…" oninput="filterStudents(this.value)" />
+        </div>
+        <select id="dept-filter" onchange="filterStudents()" style="padding:8px 12px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+          <option value="">All Departments</option>
+        </select>
+        <a href="registration.html" class="btn-primary">+ Register Student</a>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid-4" style="margin-bottom:var(--spacing-xl)" id="student-page-stats"></div>
+
+    <div class="section-block">
+      <div class="section-block-header">
+        <h3>All Students <span id="student-count" style="font-size:0.8rem;color:var(--text-muted);font-weight:400"></span></h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn-secondary btn-sm" onclick="exportStudents()">📤 Export</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Roll No</th>
+              <th>Department</th>
+              <th>Year</th>
+              <th>Contact</th>
+              <th>Attendance</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+let allStudents = [];
+let currentStaff = null;
+
+function getDepartmentOptions(selectedDept = '') {
+  return DB.get(DB.KEYS.departments)
+    .map(d => `<option value="${d.code}" ${d.code === selectedDept ? 'selected' : ''}>${d.name}</option>`)
+    .join('');
+}
+
+function populateDeptFilter() {
+  const deptFilter = document.getElementById('dept-filter');
+  if (!deptFilter) return;
+  const selected = deptFilter.value || '';
+  deptFilter.innerHTML = `<option value="">All Departments</option>${getDepartmentOptions(selected)}`;
+}
+
+function canDeleteStudent(student) {
+  const session = Dashboard.session;
+  if (!session) return false;
+  if (session.role === 'admin') return true;
+  if (session.role === 'staff') {
+    currentStaff = currentStaff || DB.findById(DB.KEYS.staff, session.staffId);
+    return currentStaff && currentStaff.department === student.department;
+  }
+  return false;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Detect role — allow admin and staff
+  const session = Auth.getSession();
+  if (!session) { window.location.href = '../index.html'; return; }
+  Dashboard.session = session;
+  Dashboard.init(session.role);
+  currentStaff = session.role === 'staff' ? DB.findById(DB.KEYS.staff, session.staffId) : null;
+
+  populateDeptFilter();
+  loadStudentStats();
+  loadStudentsTable();
+});
+
+function loadStudentStats() {
+  allStudents = DB.getActiveStudents();
+  const deps = {};
+  allStudents.forEach(s => deps[s.department] = (deps[s.department] || 0) + 1);
+  const deptList = Object.keys(deps);
+  document.getElementById('student-page-stats').innerHTML = `
+    ${renderStatCard('🎓', allStudents.length, 'Total Students', '', '')}
+    ${renderStatCard('✅', allStudents.filter(s => s.status === 'active').length, 'Active', '', 'up')}
+    ${renderStatCard('🏛️', deptList.length, 'Departments', '', '')}
+    ${renderStatCard('📅', allStudents.filter(s => s.year === '1').length, 'Freshers (Year 1)', '', '')}
+  `;
+}
+
+function loadStudentsTable(data) {
+  const students = data || allStudents;
+  document.getElementById('student-count').textContent = `(${students.length})`;
+  const tbody = document.getElementById('students-tbody');
+  if (!students.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">🎓</div><h3>No Students Found</h3><p>Register students to see them here.</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = students.map(s => {
+    const att = DB.getStudentAttendance(s.id);
+    let total = 0, present = 0;
+    att.forEach(a => { total += a.totalClasses; present += a.presentClasses; });
+    const pct = total ? Math.round((present / total) * 100) : 0;
+    const attType = pct >= 85 ? 'success' : pct >= 75 ? 'warning' : 'danger';
+    return `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            ${renderAvatar(s.name)}
+            <div>
+              <div style="font-weight:600">${s.name}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted)">${s.email}</div>
+            </div>
+          </div>
+        </td>
+        <td><code style="color:var(--primary-light);font-size:0.82rem">${s.rollNo}</code></td>
+        <td>${renderBadge(s.department, 'primary')}</td>
+        <td><span style="color:var(--text-secondary)">Year ${s.year}</span></td>
+        <td><span style="font-size:0.8rem;color:var(--text-muted)">${s.phone}</span></td>
+        <td>${renderBadge(pct + '%', attType)}</td>
+        <td>${renderBadge(s.status, s.status === 'active' ? 'success' : 'danger')}</td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button class="btn-icon" onclick="viewStudent(${s.id})" title="View">👁️</button>
+            <button class="btn-icon" onclick="editStudent(${s.id})" title="Edit" style="color:var(--primary)">✏️</button>
+            ${canDeleteStudent(s) ? `<button class="btn-icon" onclick="deleteStudent(${s.id})" title="Delete" style="color:var(--danger)">🗑️</button>` : ''}
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function filterStudents(query) {
+  const q = (document.getElementById('student-search').value || '').toLowerCase();
+  const dept = document.getElementById('dept-filter').value;
+  const filtered = allStudents.filter(s =>
+    (s.name.toLowerCase().includes(q) || s.rollNo.toLowerCase().includes(q) || s.email.toLowerCase().includes(q)) &&
+    (!dept || s.department === dept)
+  );
+  loadStudentsTable(filtered);
+}
+
+function viewStudent(id) {
+  const s = DB.findById(DB.KEYS.students, id);
+  if (!s) return;
+  const att = DB.getStudentAttendance(id);
+  let total = 0, present = 0;
+  att.forEach(a => { total += a.totalClasses; present += a.presentClasses; });
+  const pct = total ? Math.round((present / total) * 100) : 0;
+
+  Modal.open(`
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)">
+      ${renderAvatar(s.name, 'lg')}
+      <div>
+        <h3 style="font-size:1.3rem;margin:0">${s.name}</h3>
+        <p style="margin:4px 0">${s.rollNo} • ${s.department} Year ${s.year}</p>
+        ${renderBadge(s.status, s.status === 'active' ? 'success' : 'danger')}
+      </div>
+    </div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Email</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.email}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Phone</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.phone}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Date of Birth</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${formatDate(s.dob)}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Blood Group</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.bloodGroup}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Gender</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.gender}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Attendance</label><p style="margin-top:2px">${renderBadge(pct+'%', pct>=75?'success':'danger')}</p></div>
+      <div style="grid-column:1/-1"><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Address</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.address}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Parent Name</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.parentName}</p></div>
+      <div><label style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:700">Parent Phone</label><p style="color:var(--text-primary);margin-top:2px;font-size:0.875rem">${s.parentPhone}</p></div>
+    </div>
+  `, `Student Profile`);
+}
+
+function editStudent(id) {
+  const s = DB.findById(DB.KEYS.students, id);
+  if (!s) return;
+  Modal.open(`
+    <form id="edit-student-form" class="form-grid" style="grid-template-columns:1fr 1fr;gap:14px">
+      <label style="grid-column:1/-1">Full Name<input id="edit-student-name" class="input-field" value="${s.name}" required /></label>
+      <label>Email<input id="edit-student-email" type="email" class="input-field" value="${s.email}" required /></label>
+      <label>Phone<input id="edit-student-phone" class="input-field" value="${s.phone}" required /></label>
+      <label>Department<select id="edit-student-department" class="input-field">
+          ${getDepartmentOptions(s.department)}
+        </select></label>
+      <label>Year<select id="edit-student-year" class="input-field">
+          <option value="1" ${s.year === '1' ? 'selected' : ''}>1</option>
+          <option value="2" ${s.year === '2' ? 'selected' : ''}>2</option>
+          <option value="3" ${s.year === '3' ? 'selected' : ''}>3</option>
+          <option value="4" ${s.year === '4' ? 'selected' : ''}>4</option>
+        </select></label>
+      <label style="grid-column:1/-1">Address<textarea id="edit-student-address" class="input-field" rows="3">${s.address || ''}</textarea></label>
+      <label style="grid-column:1/-1">Parent/Guardian Name<input id="edit-student-parent" class="input-field" value="${s.parentName || ''}" /></label>
+      <label style="grid-column:1/-1">Parent Phone<input id="edit-student-parent-phone" class="input-field" value="${s.parentPhone || ''}" /></label>
+      <label style="grid-column:1/-1">Status<select id="edit-student-status" class="input-field">
+          <option value="active" ${s.status === 'active' ? 'selected' : ''}>Active</option>
+          <option value="inactive" ${s.status === 'inactive' ? 'selected' : ''}>Inactive</option>
+        </select></label>
+      <div class="modal-footer" style="grid-column:1/-1;padding:0;display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="btn-secondary" onclick="Modal.close()">Cancel</button>
+        <button type="submit" class="btn-primary">Save Changes</button>
+      </div>
+    </form>
+  `, `Edit Student`);
+
+  document.getElementById('edit-student-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('edit-student-name')?.value.trim();
+    const email = document.getElementById('edit-student-email')?.value.trim();
+    const phone = document.getElementById('edit-student-phone')?.value.trim();
+    const department = document.getElementById('edit-student-department')?.value;
+    const year = document.getElementById('edit-student-year')?.value;
+    const address = document.getElementById('edit-student-address')?.value.trim();
+    const parentName = document.getElementById('edit-student-parent')?.value.trim();
+    const parentPhone = document.getElementById('edit-student-parent-phone')?.value.trim();
+    const status = document.getElementById('edit-student-status')?.value;
+
+    if (!name || !email || !phone) {
+      Toast.error('Validation', 'Name, email, and phone are required.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      Toast.error('Validation', 'Enter a valid email.');
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      Toast.error('Validation', 'Phone must be 10 digits.');
+      return;
+    }
+
+    const otherUsers = DB.get(DB.KEYS.users).filter(u => u.role === 'student' && u.studentId !== s.id);
+    if (otherUsers.some(u => u.email === email)) {
+      Toast.error('Validation', 'Another student already uses this email.');
+      return;
+    }
+
+    DB.update(DB.KEYS.students, s.id, {
+      name, email, phone, department, year, address, parentName, parentPhone, status,
+    });
+    const studentUser = DB.get(DB.KEYS.users).find(u => u.role === 'student' && u.studentId === s.id);
+    if (studentUser) {
+      DB.update(DB.KEYS.users, studentUser.id, { name, email });
+    }
+    allStudents = DB.getActiveStudents();
+    loadStudentStats();
+    filterStudents();
+    Modal.close();
+    Toast.success('Saved', 'Student record updated successfully.');
+  });
+}
+
+function deleteStudent(id) {
+  const student = DB.findById(DB.KEYS.students, id);
+  if (!student) return;
+  const session = Dashboard.session;
+  if (!session) return;
+
+  if (session.role === 'staff' && !DB.isStaffAllowedToDeleteStudent(session.staffId, student.id)) {
+    Toast.error('Access Denied', 'You can only delete students assigned to your department.');
+    return;
+  }
+  if (session.role !== 'admin' && session.role !== 'staff') {
+    Toast.error('Access Denied', 'You are not authorized to delete student profiles.');
+    return;
+  }
+
+  Modal.confirm(`Delete <strong>${student.name}</strong> and all related records permanently?`, () => {
+    DB.deleteStudent(student.id);
+    allStudents = DB.getActiveStudents();
+    loadStudentStats();
+    filterStudents();
+    Toast.success('Deleted', `${student.name} has been removed.`);
+  });
+}
+
+function exportStudents() {
+  const students = allStudents;
+  const csv = ['Roll No,Name,Email,Department,Year,Phone,Status']
+    .concat(students.map(s => `${s.rollNo},${s.name},${s.email},${s.department},${s.year},${s.phone},${s.status}`))
+    .join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'students.csv';
+  a.click();
+  Toast.success('Export Done', 'Student list downloaded as CSV.');
+}
+</script>
+</body>
+</html>

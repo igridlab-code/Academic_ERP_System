@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Attendance Management — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+</head>
+<body class="dashboard-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">AD</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">User</div>
+      <div class="profile-role" id="sidebar-profile-role">Role</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Attendance Management</span>
+      <span class="topbar-breadcrumb">Track and manage student attendance</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">AD</div>
+        <span class="topbar-user-name" id="topbar-user-name">User</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h2>Attendance Management</h2>
+        <p>View and manage attendance records for students and staff</p>
+      </div>
+      <div class="page-header-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <select id="att-type-filter" onchange="handleAttendanceTypeChange()" style="padding:8px 12px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+          <option value="student">Student Attendance</option>
+          <option value="staff">Staff Attendance</option>
+        </select>
+        <select id="att-dept-filter" onchange="loadAttendanceTable()" style="padding:8px 12px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-family:var(--font-primary)">
+          <option value="">All Departments</option>
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="MBA">MBA</option>
+          <option value="AIDS">AI &amp; DS</option>
+          <option value="IT">IT</option>
+          <option value="AGRI">AGRI</option>
+          <option value="BME">BME</option>
+        </select>
+        <button class="btn-primary" onclick="openMarkAttendance()">+ Mark Attendance</button>
+      </div>
+    </div>
+
+    <!-- Overview Stats -->
+    <div class="grid-4" style="margin-bottom:var(--spacing-xl)" id="att-stats"></div>
+
+    <!-- Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:var(--spacing-lg)">
+      <button class="role-tab active" id="tab-overview" onclick="switchTab('overview')">📊 Overview</button>
+      <button class="role-tab" id="tab-subject" onclick="switchTab('subject')">📚 By Subject</button>
+      <button class="role-tab" id="tab-mark" onclick="openMarkAttendance()">✏️ Mark Attendance</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div id="tab-content-overview">
+      <div class="section-block">
+        <div class="section-block-header">
+          <h3 id="att-overview-title">Student Attendance Report</h3>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input id="att-search-input" type="text" placeholder="Search records…" oninput="filterAttTable(this.value)" />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="att-table">
+            <thead>
+              <tr>
+                <th id="att-col-name">Student</th>
+                <th id="att-col-id">Roll No</th>
+                <th>Department</th>
+                <th>Classes Attended</th>
+                <th>Total Classes</th>
+                <th>Percentage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="att-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Tab -->
+    <div id="tab-content-subject" style="display:none">
+      <div class="form-group" style="max-width:300px;margin-bottom:var(--spacing-lg)">
+        <label id="att-person-label">Select Student</label>
+        <select id="person-select-att" onchange="loadPersonSubjectAtt()">
+          <option value="">Choose a student…</option>
+        </select>
+      </div>
+      <div id="subject-att-content"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/attendance.js"></script>
+</body>
+</html>

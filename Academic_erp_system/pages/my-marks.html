@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Marks — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">ST</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">Student</div>
+      <div class="profile-role" id="sidebar-profile-role">Student</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">My Marks</span>
+      <span class="topbar-breadcrumb">View your academic scores and grades</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">ST</div>
+        <span class="topbar-user-name" id="topbar-user-name">Student</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="page-header">
+      <div class="page-header-left">
+        <h2>My Marks</h2>
+        <p>Access your grades and performance summary for all subjects.</p>
+      </div>
+    </div>
+
+    <div class="grid-4" id="marks-stats"></div>
+
+    <div class="section-block">
+      <div class="section-block-header">
+        <h3>Marks Breakdown</h3>
+      </div>
+      <div class="section-block-body table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>IA-1</th>
+              <th>IA-2</th>
+              <th>IA-3</th>
+              <th>Midterm</th>
+              <th>Total</th>
+              <th>Percentage</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="marks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/my-marks.js"></script>
+</body>
+</html>

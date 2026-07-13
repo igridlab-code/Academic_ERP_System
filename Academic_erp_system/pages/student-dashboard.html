@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — AcademIQ ERP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">A</div>
+      <span class="sidebar-logo-text">AcademIQ</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar" id="sidebar-avatar">ST</div>
+    <div class="profile-info">
+      <div class="profile-name" id="sidebar-profile-name">Student</div>
+      <div class="profile-role" id="sidebar-profile-role">Student</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a href="student-dashboard.html" class="nav-item active">
+      <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+    </a>
+    <a href="my-profile.html" class="nav-item">
+      <span class="nav-icon">👤</span><span class="nav-label">My Profile</span>
+    </a>
+
+    <div class="nav-section-label">Academics</div>
+    <a href="my-attendance.html" class="nav-item">
+      <span class="nav-icon">📋</span><span class="nav-label">My Attendance</span>
+    </a>
+    <a href="my-marks.html" class="nav-item">
+      <span class="nav-icon">📊</span><span class="nav-label">My Marks</span>
+    </a>
+    <a href="timetable.html" class="nav-item">
+      <span class="nav-icon">🗓️</span><span class="nav-label">Timetable</span>
+    </a>
+
+    <div class="nav-section-label">Communication</div>
+    <a href="noticeboard.html" class="nav-item">
+      <span class="nav-icon">📢</span><span class="nav-label">Notice Board</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="nav-item w-full" id="logout-btn" style="border:none;cursor:pointer;color:var(--danger)">
+      <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">Student Dashboard</span>
+      <span class="topbar-breadcrumb" id="student-dept-breadcrumb">—</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-clock" id="topbar-clock"></span>
+      <button class="notification-btn">🔔<span class="notif-dot"></span></button>
+      <div class="topbar-user">
+        <div class="avatar avatar-sm" id="topbar-avatar">ST</div>
+        <span class="topbar-user-name" id="topbar-user-name">Student</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <div class="welcome-greeting" id="greeting-time">Good Morning</div>
+        <div class="welcome-name" id="student-welcome-name">Student</div>
+        <div class="welcome-sub" id="student-info-sub">Loading student information…</div>
+      </div>
+      <div class="welcome-emoji">🎓</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="student-stats"></div>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Attendance Summary -->
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-xl)">
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>📋 Attendance Summary</h3>
+            <a href="my-attendance.html" class="btn-secondary btn-sm">Details</a>
+          </div>
+          <div class="section-block-body" id="att-summary"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>📊 Recent Marks</h3>
+            <a href="my-marks.html" class="btn-secondary btn-sm">Full Report</a>
+          </div>
+          <div class="section-block-body" id="marks-summary"></div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-lg)">
+        <!-- Today's Timetable -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>🗓️ Today's Classes</h3>
+            <a href="timetable.html" class="btn-secondary btn-sm">Full Table</a>
+          </div>
+          <div class="section-block-body" id="today-schedule"></div>
+        </div>
+
+        <!-- Latest Notices -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <h3>📢 Notices</h3>
+            <a href="noticeboard.html" class="btn-secondary btn-sm">All</a>
+          </div>
+          <div class="section-block-body" id="student-notices"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard.js"></script>
+<script src="../js/student.js"></script>
+</body>
+</html>
