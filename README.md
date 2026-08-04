@@ -250,10 +250,3 @@ Having issues? Need help?
 
 ---
 
-<div align="center">
-
-**Made with ❤️ for Indra Ganesan College of Engineering**
-
-*If this project helped you, consider giving it a star! ⭐*
-
-</div>
